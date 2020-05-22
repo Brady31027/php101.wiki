@@ -2,8 +2,8 @@
 # Strings
 # String relevant functions
 # Numbers
-# Integer
-# Floating point
+## Integer
+## Floating point
 # Arrays
 # Associative arrays
 # Array relevant functions
