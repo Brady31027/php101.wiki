@@ -1,7 +1,7 @@
 PHP is a server-side script language while Javascript is a client-side script language.
 
 * How to Use PHP
-  * Installation
+  * [Installation](https://github.com/Brady31027/php101/wiki/How-to-Use-PHP?fbclid=IwAR3ZNL-sycoNfUxyXYBWB1hcGcrwqBBaqxtHR-5T2GwyD0DQNbSdu9za11Y)
   * Embed PHP on a page
   * Output dynamic text
   * Operational trail
