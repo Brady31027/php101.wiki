@@ -77,7 +77,7 @@
     echo "Hello! <br /> PHP~";   
   ?>
 ```
-* echo 後面不只可以接字串，也可接運算或 function
+* echo 後面不只可以接字串，也可接運算、變數、或 function
 ```php
   <?php
     echo 1+2+3;  
