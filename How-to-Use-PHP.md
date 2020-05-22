@@ -35,7 +35,11 @@
 >     Copyright (c) 1997-2018 The PHP Group  
 >     Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies  
 
-  * Embed PHP on a page
-  * Output dynamic text
-  * Operational trail
-  * Code comments
+  * root dir 為 /Applications/XAMPP/htdocs/，對應到網址為 http://localhost/
+    * 可以在此 folder 做開發，比方說在 /Applications/XAMPP/htdocs/test/lesson1.php 開發，則可在瀏覽器上使用 http://localhost/test/lesson1.php 驗證
+
+
+## Embed PHP on a page
+## Output dynamic text
+## Operational trail
+## Code comments
