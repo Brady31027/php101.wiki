@@ -40,6 +40,77 @@
 
 
 ## Embed PHP on a page
+* How to tell Apache server that it's PHP code
+```php
+<?php  write_your_code_here ?>
+<?  you_can_use_this_form_as_well ?>
+<?= this_is_another_form_to_write_php_code ?> 
+```
+* 支援多行以及空白
+```php
+<?php
+    this_is_your_first_line();
+    this_is_your_second_line();
+    and_you_can_write_multiple_lines_as_your_wish();
+?>
+```
+* 和 Javascript 一樣，每行程式碼必須以分號 (;) 結尾
+* 雖然 PHP 可以和 HTML 寫在同一個檔案，但是檔名必須是 .php，不是之前的 .html
+
 ## Output dynamic text
-## Operational trail
+* 在 PHP 中，可以用 echo 指令印出文字，類似 Javascript 中的 console.log
+  * 不同的地方是 JS 中的 console.log() 會印到 inspect -> console，而 PHP 中的 echo 會印到網頁上
+  ```php
+   <?php
+    echo "Hello! PHP.";
+   ?>
+  ```
+* PHP 中的字串可以用 . 連接
+```php
+  <?php
+    echo "Hello!" . " PHP";
+  ?>
+```
+* PHP 本身不處理排版，以換行為例，必須使用 HTML tag
+```php
+  <?php
+    echo "Hello! <br /> PHP~";   
+  ?>
+```
+* echo 後面不只可以接字串，也可接運算或 function
+```php
+  <?php
+    echo 1+2+3;  
+  ?>
+```
+```php
+ <?php
+   function func() {
+       return 10;
+   }
+
+   echo func();  
+?>
+```
+
+## Processing flow
+![img](https://github.com/Brady31027/php101/blob/master/img/4.png)
+
 ## Code comments
+* Single line comments
+```php
+ <?php 
+   // Write you comments here 
+   # This line is also a comment
+   // Every line must starts with // or #
+ ?>
+```
+* Multi lines comments
+```php
+ <?php
+   /* 
+     We can write multiple comments 
+     in this block.
+   */  
+?>
+```
