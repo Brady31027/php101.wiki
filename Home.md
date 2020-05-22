@@ -7,7 +7,7 @@ PHP is a server-side script language while Javascript is a client-side script la
   * Processing flow
   * Code comments
 
-* Data Types
+* [Data Types](https://github.com/Brady31027/php101/wiki/Data-Types)
   * Variables
   * Strings
   * String relevant functions
