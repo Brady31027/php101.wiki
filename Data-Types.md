@@ -88,6 +88,32 @@
      $var2 = str_replace("12", "78", $var1);
      echo "$var3"; // 07845
   ```
+  * 重複字串(str_repeat)
+  ```php
+   $var1 = "abc";
+   $var2 = str_repeat($var1, 2); 
+   echo "var2: {$var2}";     // var2: abcabc
+  ``` 
+  * 字串切片，切出子字串 (substr)
+  ```php
+   $var1 = "012345";
+   $var2 = substr($var1, 2); // 從第二個字母開始當起始點
+   $var3 = substr($var1, 2, 2); // 從第二個字母開始當起始點，再數兩個為終止點
+   echo "var2: {$var2}";     // var2: 2345
+   echo "var3: {$var3}";     // var3: 23
+  ```
+  * 找尋子字串在字串中的起始點位置 (strpos)，記得從 0 開始數
+  ```php
+   $var1 = "abc def gh";
+   $var2 = strpos($var1, "de");
+   echo "var2: {$var2}";     // var2: 4
+  ```
+  * 找尋字串中的關鍵字，找到後把關鍵字以及剩下的字串傳出來 (strchr)
+  ```php
+   $var1 = "abc def gh";
+   $var2 = strchr($var1, "c");
+   echo "var2: {$var2}";     // var2: c def gh
+  ```
 # Numbers
 ## Integer
 ## Floating point
