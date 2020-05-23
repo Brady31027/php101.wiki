@@ -90,6 +90,58 @@
    }
 ```
 # for loop
+* 跟 Javascript 的 for 用法一樣
+```php
+   for ($count = 0; $count < 10; $count++) {
+      echo $count;
+   }
+```
 # foreach loop
+* foreach 跟 array 一起工作，它會自動把 array 中的元素提取出來
+* 針對 indexed array， foreach 的用法是 **foreach** ( $your_array **as** $var_of_element)
+```php
+    $arr = [1, 2, 3, 4, 5];
+    foreach ($arr as $element) { // 把 arr 中的元素存在 $element 中
+    	echo $element;
+    }
+```
+* 針對 associative array，foreach 的用法是 **foreach** ( $your_array **as** $your_key => $your_value)
+```php
+    $arr = ['name' => 'Lyla',
+            'gender' => 'female',
+            'age' => 21,
+            'habbit' => 'painting'];
+
+    foreach ($arr as $element_key => $element_value) {
+    	echo "{$element_key} is {$element_value}";
+    	echo "<br />";
+    }
+```
+* 上面範例的輸出為:
+```text
+name is Lyla
+gender is female
+age is 21
+habbit is painting
+```
 # continue
+* continue 會跳過當下的循環，繼續執行下一個循環
+* 思考下面這個範例
+```php
+    $arr = [1, 2, 3, 4, 5, 6, 7, 8];
+    for ($i = 0; $i < count($arr); $i++) {
+    	echo $arr[$i]; // print 12345678
+    }
+```
+* 如果把程式碼改成下面這樣
+  * 因為當 $arr[$i] == 4 時，我們用了 continue，所以就跳過這一輪的循環，再繼續做下一輪，
+```php
+    $arr = [1, 2, 3, 4, 5, 6, 7, 8];
+    for ($i = 0; $i < count($arr); $i++) {
+    	if ($arr[$i] == 4) {
+    		continue;
+    	}
+    	echo $arr[$i];
+    }
+```
 # break
