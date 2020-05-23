@@ -328,6 +328,53 @@ Array
 ```
 
 # Array relevant functions
+* 查詢 array 有幾個物件 (count)
+```php
+  $arr = [1, 2, 3, 4, 5, 0];
+  echo count($arr); // 6
+```
+* 找最小物件 (min)
+```php
+  $arr = [1, 2, 3, 4, 5, 0];
+  echo min($arr); //0
+```
+* 找最大物件 (max)
+```php
+  $arr = [1, 2, 3, 4, 5, 0];
+  echo max($arr); // 5
+```
+* 從小到大排序 (sort)
+  * in-place operation
+  ```php
+    $arr = [1, 2, 3, 4, 5, 0];
+    sort($arr);
+    echo print_r($arr); // Array ( [0] => 0 [1] => 1 [2] => 2 [3] => 3 [4] => 4 [5] => 5 ) 1
+  ```
+* 從大到小排序 (rsort)
+  * in-place operation
+  ```php
+    $arr = [1, 2, 3, 4, 5, 0];
+    rsort($arr);
+    echo print_r($arr); // Array ( [0] => 5 [1] => 4 [2] => 3 [3] => 2 [4] => 1 [5] => 0 ) 1
+  ```
+  * 連接 array 成 string (implode)
+  ```php
+    $arr = [1, 2, 3, 4, 5, 0];
+    $imploded_str = implode('-', $arr);
+    echo $imploded_str; // 1-2-3-4-5-0
+  ```
+* 把 string 拆成 array (explode)
+```php
+  $s = '1-2-3-4-5-0';
+  $exploded_arr = explode('-', $s);
+  echo print_r($exploded_arr); // Array ( [0] => 1 [1] => 2 [2] => 3 [3] => 4 [4] => 5 [5] => 0 ) 1
+```
+* 檢查某一物件是否存在 array 中
+```php
+  $arr = [1, 2, 3];
+  echo in_array(1, $arr);
+  echo in_array(4, $arr);
+```
 # Boolean
 # NULL and empty
 # Type casting
