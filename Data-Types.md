@@ -308,7 +308,7 @@ Array
   echo "<pre>";
   echo print_r($array1);
   echo "</pre>";
-```php
+```
 * 上面的 output 為
 ```text
 Array
