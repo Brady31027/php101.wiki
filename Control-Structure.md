@@ -81,6 +81,14 @@
    }
 ```
 # while loop
+* 跟 Javascript 的 while 用法一樣
+```php
+   $count = 0;
+   while ($count < 10) {
+   	  echo $count; //0123456789
+      $count += 1;
+   }
+```
 # for loop
 # foreach loop
 # continue
