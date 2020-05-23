@@ -120,11 +120,11 @@
   $var_pi = 3.14159;
   $var_int = 1;
   $var_str = 'abc';
-  echo is_numeric($var_pi); // return 1
+  echo is_numeric($var_pi); // print 1
   echo "<br />";
-  echo is_numeric($var_int); // return 1
+  echo is_numeric($var_int); // print 1
   echo "<br />";
-  echo is_numeric($var_str); // return nothing
+  echo is_numeric($var_str); // print nothing
 ```
 ## Integer
 * 整數運算，與 echo 連用時不必加上 double quote (")
@@ -180,7 +180,7 @@
   echo $var1 += 2; // 5
 ```
 * PHP 因為沒有強型態 (strong type) 限制，會自動幫開發者推論型態
-  * 下例中加號左邊是數字 1，右邊是字串 "2"，PHP 會自動把 "2" 當成 2，雖然很方便，但實務上不建議這樣使用
+  * 下例中加號左邊是數字 1，右邊是字串 "2"，PHP 會自動把 "2" 當成 2，雖然很方便，但實務上**不建議**這樣使用
 ```php
   echo 1 + "2"; // 3
 ```
@@ -188,8 +188,8 @@
 ```php
   $var1 = 123;
   $var2 = "123";
-  echo is_int($var1); // return 1
-  echo is_int($var2); // return empty
+  echo is_int($var1); // print 1
+  echo is_int($var2); // print nothing
 ```
 ## Floating point
 * 基本上跟 integer 一樣
@@ -221,9 +221,9 @@
 ```php
   $var_pi = 3.14159;
   $var_int = 1;
-  echo is_float($var_pi); // return 1
+  echo is_float($var_pi); // print 1
   echo "<br />";
-  echo is_float($var_int); // return nothing
+  echo is_float($var_int); // print nothing
 ```
 # Arrays
 * 把一連串東西塞到一個櫃子的概念，第一個抽屜裝蘋果，第二個抽屜裝香蕉...etc
@@ -372,10 +372,74 @@ Array
 * 檢查某一物件是否存在 array 中
 ```php
   $arr = [1, 2, 3];
-  echo in_array(1, $arr);
-  echo in_array(4, $arr);
+  echo in_array(1, $arr); // print 1
+  echo in_array(4, $arr); // print nothing
 ```
 # Boolean
+* ture，透過 echo 印出來會看到 1
+* false，透過 echo 印出來會看不到東西
+* 和 is_numeric(), is_int(), is_float() 一樣，我們可以用 is_bool() 來判斷是不是 boolean type
 # NULL and empty
+* NULL is a fancy term for nothing，當一個變數被指定成 NULL，代表它什麼值都沒有，連 empty string 都不是
+* empty string 不是 NULL
+* 可以用 is_null() 來判斷是不是 NULL type
+* 可以用 isset() 來判斷變數有沒有被設值
+```php
+  $var1 = NULL;
+  $var2 = "";
+  echo is_null($var1); // print 1
+  echo is_null($var2); // print nothing
+  echo isset($var1); // print nothing
+  echo isset($var2); // print 1 
+```
+* empty 是一個比 NULL 更大的概念，它代表
+  * NULL
+  * empty string ("")
+  * "0"
+  * empty array
+  * 0
+  * 0.0
+  * false
+* 可以用 empty() 來檢驗物件是否為 empty
+```php
+ $var1 = NULL;
+ $var2 = 0;
+ $var3 = 0.0;
+ $var4 = false;
+ $var5 = "";
+ $var6 = "0";
+ $var7 = array();
+ echo empty($var1); // print 1
+ echo empty($var2); // print 1
+ echo empty($var3); // print 1
+ echo empty($var4); // print 1
+ echo empty($var5); // print 1
+ echo empty($var6); // print 1
+ echo empty($var7); // print 1
+```
 # Type casting
+* 之前有說過，不建議下面這種寫法
+```php
+  echo 1 + "2"; // 3
+```
+* 可以用 gettype 取得當前的型態
+```php
+  $var1 = 1;
+  $var2 = "2";
+  echo gettype($var1); // integer
+  echo gettype($var2); // string
+```
+* 可以用 ( *type* ) 轉成適當的型態
+```php
+  $var1 = 1;
+  $var2 = "2";
+  echo $var1 + (integer)$var2;
+```
 # Constants
+* constant 可看作不可變的變數，它的指定方法和一般變數也不一樣，必須使用 define() 來設值
+```php
+  $var = 1; // 這是一般變數
+  define("CONST_VAR", 100); // 這是 constant，注意要加 ""
+  echo $var;  // 1
+  echo CONST_VAR; // 100
+```
