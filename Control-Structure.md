@@ -157,7 +157,7 @@ habbit is painting
     }
 ```
 # Array pointers (Bonus)
-* 利用 PHP 中的 array pointers 存取 database 時很好用
+* 當需要利用 PHP 存取 database 時，array pointers 是一個很好用的技巧
 * array pointers 相關的 function
   * current: 取得當下 array element
   * next: 取得下一個 array element
