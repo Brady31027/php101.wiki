@@ -156,3 +156,35 @@ habbit is painting
     	echo $arr[$i]; // 123
     }
 ```
+# Array pointers (Bonus)
+* 利用 PHP 存取 database 時很好用
+* array pointers 相關的 function
+  * current: 取得當下 array element
+  * next: 取得下一個 array element
+  * prev: 取得上一個 array element
+  * end: 直接跳到最後一個 array element
+```php
+    $arr = [1, 2, 3, 4, 5, 6, 7, 8];
+    $ele = current($arr);
+    echo "current = {$ele} <br />";
+
+    next($arr);
+    $ele = current($arr);
+    echo "jump to next, current = {$ele} <br />";
+
+    end($arr);
+    $ele = current($arr);
+    echo "jump to end, current = {$ele} <br />";
+
+    prev($arr);
+    $ele = current($arr);
+    echo "jump to prev, current = {$ele} <br />";
+```
+* 上面範例的輸出為:
+```text
+current = 1
+jump to next, current = 2
+jump to end, current = 8
+jump to prev, current = 7
+```
+ 
