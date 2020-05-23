@@ -30,7 +30,7 @@ PHP is a server-side script language while Javascript is a client-side script la
   * foreach loop
   * continue
   * break
-* Functions
+* [Functions](https://github.com/Brady31027/php101/wiki/Functions)
   * Define functions
   * Function arguments (parameters)
   * Return values
