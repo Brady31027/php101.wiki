@@ -29,7 +29,7 @@
     echo '--end--';// --end  
   ?>
 ``` 
-* 可以在 double quote 裡面用 { } 清楚地把 variable 翻譯出來
+* 可以在 double quote 裡面用 { } 清楚地把 variable 標示出來
 ```php
 <?php
     $var = "Hello";
