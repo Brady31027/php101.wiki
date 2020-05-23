@@ -115,10 +115,218 @@
    echo "var2: {$var2}";     // var2: c def gh
   ```
 # Numbers
+* 可以用 is_numeric() 判斷是不是整數或小數
+```php
+  $var_pi = 3.14159;
+  $var_int = 1;
+  $var_str = 'abc';
+  echo is_numeric($var_pi); // return 1
+  echo "<br />";
+  echo is_numeric($var_int); // return 1
+  echo "<br />";
+  echo is_numeric($var_str); // return nothing
+```
 ## Integer
+* 整數運算，與 echo 連用時不必加上 double quote (")
+```php
+ <?php
+  $var1 = 1;
+  $var2 = 2;
+  echo $var1 + $var2 + 3;     // 6
+ ?> 
+``` 
+## Integer relevant functions
+* 絕對值 (abs)
+```php
+  $var_abs = abs(-10);
+  echo "abs = {$var_abs}"; // abs = 10
+  echo "<br /><br />";
+```
+* 指數 (pow)
+```php
+  $var_exp = pow(3, 3);
+  echo "exp = {$var_exp}"; // exp = 27
+  echo "<br /><br />";
+```
+* 平方根 (sqrt)
+```php
+  $var_sqrt = sqrt(9);
+  echo "sqrt = {$var_sqrt}"; // sqrt = 3
+  echo "<br /><br />";
+```
+* 取餘 (fmod)
+```php
+  $var_mod = fmod(5, 3);
+  echo "mod = {$var_mod}"; // mod = 2
+  echo "<br /><br />";
+```
+* 亂數 (rand)
+  * 無限制亂數
+  ```php
+     $var_rand = rand();
+     echo "rand = {$var_rand}"; // rand = 174484697
+     echo "<br /><br />";
+  ```
+  * 限制範圍 (inclusive) 的亂數
+  ```php
+     $var_rand_with_range = rand(2, 5);
+     echo "rand_with_range = {$var_rand_with_range}"; // rand_with_range = 4
+     echo "<br /><br />";
+  ```
+* 加減乘除 (+, -, *, /)和其他語言一樣，也支援加一減一的縮寫 (++, --)
+* 和 Javascript 一樣，可以使用 +=, -=, *=, /=
+```php
+  $var1 = 3;
+  echo $var1 += 2; // 5
+```
+* PHP 因為沒有強型態 (strong type) 限制，會自動幫開發者推論型態
+  * 下例中加號左邊是數字 1，右邊是字串 "2"，PHP 會自動把 "2" 當成 2，雖然很方便，但實務上不建議這樣使用
+```php
+  echo 1 + "2"; // 3
+```
+* 可以用 is_int() 來判斷是不是整數
+```php
+  $var1 = 123;
+  $var2 = "123";
+  echo is_int($var1); // return 1
+  echo is_int($var2); // return empty
+```
 ## Floating point
+* 基本上跟 integer 一樣
+```php
+  $var1 = 1.5;
+  $var2 = 1.3;
+  echo $var1 + $var2 // 2.8
+```
+## Floating point relevant functions
+* 四捨五入 (round)
+  * 可以指定 round 到小數下第幾位，下例是小數下三位，因為第四位是5，所以第三位進位成 2
+```php
+  $var_pi = 3.14159;
+  echo round($var_pi, 3); // 3.142
+```
+* 無條件進位 (ceil)
+  * 進位到整數位
+```php
+  $var_pi = 3.14159;
+  echo ceil($var_pi); // 4
+```
+* 無條件捨去 (floor)
+  * 捨去到整數位
+```php
+  $var_pi = 3.14159;
+  echo floor($var_pi); // 3
+```
+* 可以用 is_float() 判斷是不是小數
+```php
+  $var_pi = 3.14159;
+  $var_int = 1;
+  echo is_float($var_pi); // return 1
+  echo "<br />";
+  echo is_float($var_int); // return nothing
+```
 # Arrays
+* 把一連串東西塞到一個櫃子的概念，第一個抽屜裝蘋果，第二個抽屜裝香蕉...etc
+
+| 0    |    1    |  2    |
+|:-----:|:------:|:-----:|
+| Apple | Banana | Grape |
+
+* 可以用 array() 或者 [] (*php 5.4 或更新的版本才支援*) 創建一個新的 array
+* 可以用 [] 來選擇 array 中的某一個物件
+```php
+  $array1 = array(1, 2, 3, 'apple', 'banana', 'grape');
+  $array2 = [4, 5, 6];
+  echo $array1[0]; // 1
+  echo $array1[5]; // grape
+  echo $array2[0]; // 4
+  echo $array2[1]; // 5
+```
+* array 裡面還可以裝 array
+```php
+$array1 = array( array(1, 2, 3), array('apple', 'banana', 'grape'));
+```
+* 想要把 array 印出來看，可以用 print_r()
+```php
+<?php
+  $array1 = array( array(1, 2, 3), array('apple', 'banana', 'grape'));
+  echo "<pre>";
+  echo print_r($array1); 
+  echo "</pre>";
+?>
+```
+* 上面的範例可以把 array 的內容漂亮地印出來
+```text
+Array
+(
+    [0] => Array
+        (
+            [0] => 1
+            [1] => 2
+            [2] => 3
+        )
+
+    [1] => Array
+        (
+            [0] => apple
+            [1] => banana
+            [2] => grape
+        )
+
+)
+1
+```
+* 遇到這種 array 包 array 的情況，可以用兩組[] 來找到裡面的單一物件
+```php
+  $array1 = array( array(1, 2, 3), array('apple', 'banana', 'grape'));
+  echo $array1[1][0]; // apple
+  // $array1[1] 找到 ('apple', 'banana', 'grape')
+  // $array1[1][0] 再從裡面找到 'apple'
+```
+* 新增物件到 array，只要 index 對了，或者乾脆不要寫 index，直接加上去就好了
+```php
+  $array1 = array( 1, 2, 3);
+  echo print_r($array1); // Array ( [0] => 1 [1] => 2 [2] => 3 ) 1
+  $array1[3] = 4;
+  echo print_r($array1); // Array ( [0] => 1 [1] => 2 [2] => 3 [3] => 4 ) 1
+  $array1[] = 5;
+  echo print_r($array1); // Array ( [0] => 1 [1] => 2 [2] => 3 [3] => 4 [4] => 5 ) 1
+```
 # Associative arrays
+* 跟一般的 array 差不多，只是 index 變成有意義的 key，基本上就是一組組的 key-value pair
+  * 在其他語言中，有些語言稱這為 hash，也有些稱它為 dictionary
+
+| key1    |    key2    |  key3    |
+|:-----:|:------:|:-----:|
+| value1 | value2 | value3 |
+
+* 因為 index 變成有意義的 key，所以創建 associative array 的時候必須寫清楚
+```php
+  $array1 = array('fruit' => 'apple',
+                  'pet'   => 'dog',
+                  'habit' => 'painting');
+  echo "<pre>";
+  echo print_r($array1);
+  echo "</pre>";
+```php
+* 上面的 output 為
+```text
+Array
+(
+    [fruit] => apple
+    [pet] => dog
+    [habit] => painting
+)
+1
+```
+* 一樣可以用[] 來選擇當中的物件
+```php
+  $array1 = array('fruit' => 'apple',
+                  'pet'   => 'dog',
+                  'habit' => 'painting');
+  echo $array1['fruit']; // apple
+```
+
 # Array relevant functions
 # Boolean
 # NULL and empty
