@@ -21,7 +21,7 @@ PHP is a server-side script language while Javascript is a client-side script la
   * NULL and empty
   * Type casting
   * Constants
-* Control Structure
+* [Control Structure](https://github.com/Brady31027/php101/wiki/Control-Structure)
   * if-elseif-else
   * Logical operators
   * switch-case
