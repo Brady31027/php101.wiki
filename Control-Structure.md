@@ -134,14 +134,25 @@ habbit is painting
     }
 ```
 * 如果把程式碼改成下面這樣
-  * 因為當 $arr[$i] == 4 時，我們用了 continue，所以就跳過這一輪的循環，再繼續做下一輪，
+  * 因為當 $arr[$i] == 4 時，我們用了 continue，所以就跳過這一輪的循環，再繼續做下一輪，4 就不會被印出來了
 ```php
     $arr = [1, 2, 3, 4, 5, 6, 7, 8];
     for ($i = 0; $i < count($arr); $i++) {
     	if ($arr[$i] == 4) {
-    		continue;
+    	    continue;
     	}
-    	echo $arr[$i];
+    	echo $arr[$i]; // 1235678
     }
 ```
 # break
+* 和 continue 不同的是，當執行到 break，就永遠離開 loop
+  * 當 $arr[$i] == 4 時，我們用了 break，所以就跳出 for-loop，也不再往下印了
+```php
+    $arr = [1, 2, 3, 4, 5, 6, 7, 8];
+    for ($i = 0; $i < count($arr); $i++) {
+    	if ($arr[$i] == 4) {
+    	    break;
+    	}
+    	echo $arr[$i]; // 123
+    }
+```
