@@ -37,9 +37,9 @@ PHP is a server-side script language while Javascript is a client-side script la
   * Scope and global variables
   * Set default argument values  
 # Advanced Topics
-* Start a Database-Driven project
-* Build a Webpage with PHP
-* Headers and Redirects
+* [Start a Database-Driven project](https://github.com/Brady31027/php101/wiki/Start-a-Database-Driven-Project)
+* [Build a Webpage with PHP](https://github.com/Brady31027/php101/wiki/Build-a-Webpage-with-PHP)
+* [Headers and Redirects](https://github.com/Brady31027/php101/wiki/Headers-and-Redirects)
 * Build Forms with PHP
 * MySQL Basics
 * Use PHP to Access MySQL Database
