@@ -178,5 +178,34 @@ MariaDB [(none)]>
    MariaDB [project_ponte]> DELETE FROM subjects WHERE menu_name='HelloKitty' LIMIT 1;
    Query OK, 1 row affected (0.002 sec)
   ```
-# Populate a MySQL table
 # Relational Database Tables
+* One to Many relationships
+  * One subject contains many pages
+  * table: pages  
+
+  | id | menu_name | subject_name | pos | visible | content |
+  |:---|:----------|:-------------|:----|:--------|:--------|
+  |  1 | menu1     | subject1     | 1   |  1      | blah    |
+  | 2  | menu2     | subject1     | 2   |  1      | hello   |
+  | 3  | menu3     | subject2     | 1   |  0      | hi      |
+  | 4  | menu4     | subject2     | 2   |  1      | aloha   |
+  | 5  | menu5     | subject2     | 3   |  1      | yeah    |
+
+  * 使用 Foreign Key 來做不同 table 的連結
+    * Foreign Key always go along with the child table
+    * table: subjects
+    ```text
+     id: 3
+     menu_name: "About ProjectPonte"
+     position: 1
+     visible: 1
+    ```
+    * table: pages
+    ```text
+     id: 7
+     subject_id: 3 // this is foreign key
+     menu_name: "About Page"
+     position: 12
+     visible: 1
+     content: "blah blah"
+    ```
