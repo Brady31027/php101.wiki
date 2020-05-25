@@ -41,8 +41,8 @@ PHP is a server-side script language while Javascript is a client-side script la
 * [Build a Webpage with PHP](https://github.com/Brady31027/php101/wiki/Build-a-Webpage-with-PHP)
 * [Headers and Redirects](https://github.com/Brady31027/php101/wiki/Headers-and-Redirects)
 * [Build Forms with PHP](https://github.com/Brady31027/php101/wiki/Build-Forms-with-PHP)
-* MySQL Basics
-* Use PHP to Access MySQL Database
-* CRUD with PHP
-* Validate Data with PHP
-* Prevent SQL Injection
+* [MySQL Basics](https://github.com/Brady31027/php101/wiki/MySQL-Basics)
+* [Use PHP to Access MySQL Database](https://github.com/Brady31027/php101/wiki/Use-PHP-to-Access-MySQL-Database)
+* [CRUD with PHP](https://github.com/Brady31027/php101/wiki/CRUD-with-PHP)
+* [Validate Data with PHP](https://github.com/Brady31027/php101/wiki/Validate-Data-with-PHP)
+* [Prevent SQL Injection](https://github.com/Brady31027/php101/wiki/Prevent-SQL-Injection)
