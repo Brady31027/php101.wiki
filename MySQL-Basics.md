@@ -173,5 +173,10 @@ MariaDB [(none)]>
    MariaDB [project_ponte]> DELETE FROM subjects WHERE menu_name='HelloKitty';
    Query OK, 1 row affected (0.002 sec)
   ```
+  * Good practice -- 善用 LIMIT option 來限制刪除的筆數，避免誤刪
+  ```text
+   MariaDB [project_ponte]> DELETE FROM subjects WHERE menu_name='HelloKitty' LIMIT 1;
+   Query OK, 1 row affected (0.002 sec)
+  ```
 # Populate a MySQL table
 # Relational Database Tables
