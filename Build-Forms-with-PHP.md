@@ -87,7 +87,7 @@
   * 上面三種中，最後一種是最推薦的
     * 可以包在 function 裡重複使用
     ```php
-     function request_is_post() {
+     function is_post_request() {
         return $_SERVER['REQUEST_METHOD'] == 'POST';
      }
     ```
