@@ -20,7 +20,7 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 MariaDB [(none)]> 
 ```
-* 日後 root user 設定密碼時，可以用 mysql -u root -p <your_pw> 來輸入密碼
+* 日後 root user 設定密碼時，另外用密碼保護
 * 創建 database 常用 commands
   * SHOW DATABASES;
   ```text
@@ -209,3 +209,40 @@ MariaDB [(none)]>
      visible: 1
      content: "blah blah"
     ```
+* 創建 foreign key 的 SOP
+  * 先建立 child table，記得加上 foreign key 的欄位
+  ```mysql
+   CREATE TABLE pages (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    subject_id INT(11),
+    menu_name VARCHAR(255),
+    position INT(3),
+    visible TINYINT(1),
+    content TEXT,
+    PRIMARY KEY (id)
+   );
+  ```
+  * 為 child table 的 subject_id 加上 foreign key index
+  ```mysql
+   ALTER TABLE pages ADD INDEX fk_subject_id (subject_id);
+  ```
+  * 成功的話，從 phpMyAdmin 就可以看到 subject_id 被加上一把鑰匙
+  ![img](https://github.com/Brady31027/php101/blob/master/img/6.png)
+  * 塞 data 到 child table
+  ```text
+   INSERT INTO pages (subject_id, menu_name, position, visible) VALUES (2, 'Peach', 1, 1);
+  ```
+  * 檢查 table
+  ```text
+   MariaDB [project_ponte]> SELECT * FROM pages;
+   +----+------------+------------+----------+---------+---------+
+   | id | subject_id | menu_name  | position | visible | content |
+   +----+------------+------------+----------+---------+---------+
+   |  1 |          1 | Hello      |        1 |       1 | NULL    |
+   |  2 |          1 | Hi         |        2 |       1 | NULL    |
+   |  3 |          1 | HelloKitty |        3 |       1 | NULL    |
+   |  4 |          2 | Apple      |        1 |       1 | NULL    |
+   |  5 |          2 | Banana     |        1 |       0 | NULL    |
+   |  6 |          2 | Peach      |        1 |       1 | NULL    |
+   +----+------------+------------+----------+---------+---------+
+  ```
