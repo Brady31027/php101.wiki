@@ -135,7 +135,7 @@
   echo url_for("/staff/subjects/show.php?id=".u($subject['id'])); 
 ```
 # Encode for HTML
-* 用來處理 user input 被加料，比方說 <strong> aaa </strong> 被當作字串輸入，進而影響網站
+* 用來處理 user input 被加料，比方說 \<strong\> aaa \</strong\> 被當作字串輸入，進而影響網站
   * 想想車牌取名為 DROP table 會發生什麼事
 * 和 urlencode() 類似，針對 HTML encode，可以使用 htmlspecialchars()
   * 假設 id 變成下面這個怪樣
