@@ -15,7 +15,7 @@
     exit();  
  }
 ```
-* 在 getter 的部分須先做處理，方便之後做轉址等防呆處理
+* 在 caller 的部分須先做處理，方便之後做轉址等防呆處理
 * Header change 必須在 HTTP rendering 之前 (就算一個空格也會造成 http rendering)，所以一般放在檔案開始的地方
 ```php
  <?php require_once('../../../private/initialize.php'); 
