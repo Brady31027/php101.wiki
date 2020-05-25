@@ -72,6 +72,106 @@ MariaDB [(none)]>
   ```
 
 # Create a Database Table
+* Syntax
+```mysql
+ CREATE TABLE table_name (
+   column_name1 definition,
+   column_name2 definition,
+   column_name3 definition,
+   options
+ );
+```
+* Example
+```mysql
+  CREATE TABLE subjects (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    menu_name VARCHAR(255),
+    position INT(3),
+    visible TINYINT(1),
+    PRIMARY KEY (id)
+  );
+```
+```text
+ MariaDB [project_ponte]> CREATE TABLE subjects (
+    ->     id INT(11) NOT NULL AUTO_INCREMENT,
+    ->     menu_name VARCHAR(255),
+    ->     position INT(3),
+    ->     visible TINYINT(1),
+    ->     PRIMARY KEY (id)
+    ->   );
+ Query OK, 0 rows affected (0.021 sec)
+```
+* SHOW TABLES;
+```text
+ MariaDB [project_ponte]> SHOW TABLES;
+ +-------------------------+
+ | Tables_in_project_ponte |
+ +-------------------------+
+ | subjects                |
+ +-------------------------+
+ 1 row in set (0.000 sec)
+```
+* SHOW COLUMNS FROM table_name;
+```text
+ MariaDB [project_ponte]> SHOW COLUMNS FROM subjects;
+ +-----------+--------------+------+-----+---------+----------------+
+ | Field     | Type         | Null | Key | Default | Extra          |
+ +-----------+--------------+------+-----+---------+----------------+
+ | id        | int(11)      | NO   | PRI | NULL    | auto_increment |
+ | menu_name | varchar(255) | YES  |     | NULL    |                |
+ | position  | int(3)       | YES  |     | NULL    |                |
+ | visible   | tinyint(1)   | YES  |     | NULL    |                |
+ +-----------+--------------+------+-----+---------+----------------+
+ 4 rows in set (0.008 sec)
+```
+* DROP TABLE table_name;
+```text
+  MariaDB [project_ponte]> DROP TABLE subjects;
+  Query OK, 0 rows affected (0.10 sec)
+```
 # CRUD in MySQL
+* C (create)
+  * id 通常不用手動設置，因為是 primary key，已經設定為 NOT NULL & AUTO_INCREMENT
+  * INSERT INTO table_name (col1, col2, col3) VALUES (val1, val2, val3);
+  ```mysql
+   MariaDB [project_ponte]> INSERT INTO subjects (menu_name, position, visible) VALUES ('About ProjectPonte', 1, 1);
+   Query OK, 1 row affected (0.006 sec)
+  ```
+* R (read)
+  * SELECT some_data FROM table_name WHERE some_conditions ORDER BY some_order
+  ```text
+   MariaDB [project_ponte]> SELECT * FROM subjects;
+    +----+--------------------+----------+---------+
+    | id | menu_name          | position | visible |
+    +----+--------------------+----------+---------+
+    |  1 | About ProjectPonte |        1 |       1 |
+    |  2 | ProjectPonte Staff |        2 |       1 |
+    |  3 | ProjectPonte works |        3 |       1 |
+    |  4 | ProjectPonte news  |        4 |       1 |
+    +----+--------------------+----------+---------+
+   4 rows in set (0.000 sec)
+  ```
+  ```text
+   MariaDB [project_ponte]> SELECT * FROM subjects WHERE menu_name='ProjectPonte works';
+   +----+--------------------+----------+---------+
+   | id | menu_name          | position | visible |
+   +----+--------------------+----------+---------+
+   |  3 | ProjectPonte works |        3 |       1 |
+   +----+--------------------+----------+---------+
+   1 row in set (0.003 sec)
+  ```
+* U (update)
+  * UPDATE table_name SET col1='val1', col2='val2' WHERE some_condition;
+  ```text
+   MariaDB [project_ponte]> UPDATE subjects SET menu_name='Pikachu', position=7 WHERE menu_name='HelloKitty';
+   Query OK, 1 row affected (0.002 sec)
+   Rows matched: 1  Changed: 1  Warnings: 0
+  ```
+* D (delete)
+  * DELETE FROM table WHERE some_condition;
+  ```text
+   MariaDB [project_ponte]> DELETE FROM subjects WHERE menu_name='HelloKitty';
+   Query OK, 1 row affected (0.002 sec)
+  ```
 # Populate a MySQL table
 # Relational Database Tables
