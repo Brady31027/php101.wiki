@@ -44,20 +44,20 @@
  function db_query($connection, $query) {
    if (isset($connection) && isset($query)) {
        $result = mysqli_query($connection, $query);
-            if (!$result) {
-                exit("DB query failed: can't retrieve data: $query");
-            }
-            return $result;
-        }
-        exit("DB query failed: connection or query is empty");
-    }
+       if (!$result) {
+          exit("DB query failed: can't retrieve data: $query");
+       }
+       return $result;
+   }
+   exit("DB query failed: connection or query is empty");
+ }
 
-    function db_query_all_subjects() {
-        global $db;
-        $sql = "SELECT * FROM subjects ";
-        $sql .= "ORDER BY position ASC";
-        return db_query($db, $sql);
-    }
+ function db_query_all_subjects() {
+    global $db;
+    $sql = "SELECT * FROM subjects ";
+    $sql .= "ORDER BY position ASC";
+    return db_query($db, $sql);
+ }
 ```
 * 使用完 query data，記得使用 mysqli_free_result() 來釋放記憶體
 ```php
