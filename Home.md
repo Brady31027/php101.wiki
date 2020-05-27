@@ -48,3 +48,4 @@ PHP is a server-side script language while Javascript is a client-side script la
 * [Prevent SQL Injection](https://github.com/Brady31027/php101/wiki/Prevent-SQL-Injection)
 # Assignments
 * [WK5 - Forms](https://github.com/Brady31027/php101/wiki/WK5---Forms)
+* [WK5 - Quote](https://github.com/Brady31027/php101/wiki/WK5---Quote)
