@@ -1,3 +1,4 @@
+```php
 <?php
 
 $starter = array("A", "B");
@@ -8,3 +9,4 @@ foreach ($starter as $s) {
 echo $result;
 
 ?>
+```
