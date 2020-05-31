@@ -30,7 +30,7 @@
     ?>
     <div>
       <h2 style = "text-align:center">Contact Me</h2>
-        <form name="contact" novalidate action=<?php echo $_SERVER['PHP_SELF'] ?> method="POST">
+        <form name="contact" novalidate action="<?php echo $_SERVER['PHP_SELF'] ?>" method="POST">
           <p>Your Name: <br>
           <input id="name" type="text" name="name" ></p>
           <p>Your E-mail: <br>
